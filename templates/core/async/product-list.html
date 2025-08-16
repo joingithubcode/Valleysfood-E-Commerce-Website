@@ -1,0 +1,41 @@
+
+{% for p in products %}
+{% if p.get_percentage > 0 %}
+
+<div class="col-lg-4 col-md-6 col-sm-6">
+    <div class="main__product__item">
+        <a href="{% url 'core:products-detail' p.pid %}">
+            <div class="main__product__item__pic set-bg">
+                <img src="{{p.image.url}}" alt="">
+                <div class="main__product__percent">-{{p.get_percentage|floatformat:0}}%</div>
+            </div>
+        </a>
+        <div class="main__product__item__text">
+            <span>{{p.category.title}}</span>
+            <h5><a href="{% url 'core:products-detail' p.pid %}">{{p.title}}</a></h5>
+            <span style="display: none" class="current-product-price-{{ p.id }}">{{p.price}}</span>
+            <div class="product__item__price">${{p.price}} <span>${{p.old_price}}</span></div>
+        </div>
+    </div>
+</div>
+
+{% else %}
+
+<div class="col-lg-4 col-md-6 col-sm-6">
+    <div class="main__product__item">
+        <a href="{% url 'core:products-detail' p.pid %}">
+            <div class="main__product__item__pic set-bg">
+                <img src="{{p.image.url}}" alt="">
+            </div>
+        </a>
+        <div class="main__product__item__text">
+            <span>{{p.category.title}}</span>
+            <h5><a href="{% url 'core:products-detail' p.pid %}">{{p.title}}</a></h5>
+            <span style="display: none" class="current-product-price-{{ p.id }}">{{p.price}}</span>
+            <div class="product__item__price">${{p.price}}</div>
+        </div>
+    </div>
+</div>
+
+{% endif %}
+{% endfor %} 

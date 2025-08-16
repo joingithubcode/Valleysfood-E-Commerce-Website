@@ -1,0 +1,161 @@
+{% extends 'partials/base.html' %}
+{% load static %}
+
+{% block title %}{{ vendor.title }} | Vendor Detail{% endblock title %}
+
+{% block content %}
+{% include 'partials/hero-section.html' %}
+
+<!-- Vendor Detail Section Start -->
+<section>
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-4">
+        <div class="card mb-4">
+          <div class="card-body text-center">
+            <img src="{{ vendor.image.url }}" alt="avatar"
+              class=" img-fluid" style="width: 150px;">
+            <h5 class="my-3">{{ vendor.title }}</h5>
+            <p class="text-muted mb-1">On our marketplace</p>
+            <p class="text-muted mb-4">Since {{vendor.date|date:'Y'}}</p>
+            <div class="d-flex justify-content-center mb-2">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-8">
+        <div class="card mb-4">
+          <div class="card-body">
+            <div class="row">
+              <div class="col-sm-3">
+                <p class="mb-0">Name</p>
+              </div>
+              <div class="col-sm-9">
+                <p class="text-muted mb-0">{{ vendor.title }}</p>
+              </div>
+            </div>
+            <hr>
+            <div class="row">
+              <div class="col-sm-3">
+                <p class="mb-0">Email</p>
+              </div>
+              <div class="col-sm-9">
+                <p class="text-muted mb-0">{{ vendor.email }}</p>
+              </div>
+            </div>
+            <hr>
+            <div class="row">
+              <div class="col-sm-3">
+                <p class="mb-0">Call Us</p>
+              </div>
+              <div class="col-sm-9">
+                <p class="text-muted mb-0">{{ vendor.contact }}</p>
+              </div>
+            </div>
+            <hr>
+            <div class="row">
+              <div class="col-sm-3">
+                <p class="mb-0">Our Address</p>
+              </div>
+              <div class="col-sm-9">
+                <p class="text-muted mb-0">{{ vendor.address }}</p>
+              </div>
+            </div>
+            <hr>
+            <div class="row">
+              <div class="col-sm-3">
+                <p class="mb-0">About Us</p>
+              </div>
+              <div class="col-sm-9">
+                <p class="text-muted mb-0">{{ vendor.description|safe }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Vendor Detail Section End -->
+
+<!-- Vendor Detail Products List Section Start -->
+<section class="vendor-product">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 col-md-12">
+                <div class="filter__item">
+                    <div class="row">
+                        <div class="col-lg-4 col-md-5">
+                            <div class="filter__sort">
+                                <span>Sort By</span>
+                                <select>
+                                    <option value="0">Default</option>
+                                    <option value="0">Default</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4">
+                            <div class="filter__found">
+                                <h6>This vendor has <span>{{products.count}}</span>product{{products.count|pluralize}}</h6>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-3">
+                            <div class="filter__option">
+                                <span class="icon_grid-2x2"></span>
+                                <span class="icon_ul"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+
+                    {% for p in products %}
+                    {% if p.get_percentage > 0 %}
+
+                    <div class="col-lg-3 col-md-4 col-sm-4">
+                        <div class="main__product__item">
+                            <a href="{% url 'core:products-detail' p.pid %}">
+                                <div class="main__product__item__pic set-bg"
+                                    data-setbg="{{p.image.url}}">
+                                    <div class="main__product__percent">-{{p.get_percentage|floatformat:0}}%</div>
+                                </div>
+                            </a>
+                            <div class="main__product__item__text">
+                                <span>{{p.category.title}}</span>
+                                <h5><a href="{% url 'core:products-detail' p.pid %}">{{p.title}}</a></h5>
+                                <span style="display: none" class="current-product-price-{{ p.id }}">{{p.price}}</span>
+                                <div class="product__item__price">${{p.price}} <span>${{p.old_price}}</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {% else %}
+
+                    <div class="col-lg-3 col-md-4 col-sm-4">
+                        <div class="main__product__item">
+                            <a href="{% url 'core:products-detail' p.pid %}">
+                                <div class="main__product__item__pic set-bg"
+                                    data-setbg="{{p.image.url}}">
+                                </div>
+                            </a>
+                            <div class="main__product__item__text">
+                                <span>{{p.category.title}}</span>
+                                <h5><a href="{% url 'core:products-detail' p.pid %}">{{p.title}}</a></h5>
+                                <span style="display: none" class="current-product-price-{{ p.id }}">{{p.price}}</span>
+                                <div class="product__item__price">${{p.price}}</div>
+                            </div>
+                        </div>
+                    </div> 
+
+                    {% endif %}
+                    {% endfor %}
+                      
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Vendor Detail Products List Section End -->
+
+{% endblock content %}
